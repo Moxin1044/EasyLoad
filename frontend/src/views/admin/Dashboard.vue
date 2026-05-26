@@ -145,8 +145,8 @@ function renderChart(data) {
   chartInstance.setOption({
     backgroundColor: 'transparent',
     tooltip: { trigger: 'axis' },
-    legend: { data: ['下载流量', '上传流量'], textStyle: { color: '#94a3b8' } },
-    grid: { left: 60, right: 20, top: 60, bottom: 30 },
+    legend: { data: ['下载流量', '上传流量'], textStyle: { color: '#94a3b8' }, top: 0 },
+    grid: { left: 60, right: 20, top: 40, bottom: 30 },
     xAxis: { type: 'category', data: times, axisLabel: { color: '#64748b' } },
     yAxis: { type: 'value', axisLabel: { color: '#64748b', formatter: formatSize } },
     series: [
