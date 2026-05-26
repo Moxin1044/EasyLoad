@@ -1,0 +1,83 @@
+/* 易载 EasyLoad - 深色科技风全局样式 */
+:root {
+  --el-bg-color: #0a0e17;
+  --el-bg-color-overlay: #111827;
+  --el-border-color: #1e293b;
+  --el-text-color-primary: #e0e6ed;
+  --el-text-color-regular: #94a3b8;
+  --el-fill-color-blank: #111827;
+}
+
+html {
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #0a0e17;
+  color: #e0e6ed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Element Plus 深色主题覆盖 */
+.el-table {
+  --el-table-bg-color: #111827;
+  --el-table-tr-bg-color: #111827;
+  --el-table-header-bg-color: #0f172a;
+  --el-table-row-hover-bg-color: #1e293b;
+  --el-table-border-color: #1e293b;
+  --el-table-text-color: #e0e6ed;
+  --el-table-header-text-color: #94a3b8;
+}
+
+.el-dialog {
+  --el-dialog-bg-color: #111827;
+  --el-dialog-title-font-size: 16px;
+}
+
+.el-form-item__label {
+  color: #94a3b8 !important;
+}
+
+.el-input__wrapper {
+  background-color: #1e293b !important;
+  box-shadow: 0 0 0 1px #334155 inset !important;
+}
+
+.el-textarea__inner {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e0e6ed !important;
+}
+
+.el-pagination {
+  --el-pagination-bg-color: #111827;
+  --el-pagination-text-color: #94a3b8;
+  --el-pagination-button-bg-color: #1e293b;
+}
+
+.el-menu {
+  border-right: none !important;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e17;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

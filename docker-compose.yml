@@ -1,0 +1,95 @@
+version: '3.8'
+
+services:
+  # MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: easyload-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: easyload123
+      MYSQL_DATABASE: easyload
+      MYSQL_CHARSET: utf8mb4
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql:/var/lib/mysql
+    networks:
+      - easyload-net
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: easyload-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis:/data
+    networks:
+      - easyload-net
+
+  # MongoDB
+  mongo:
+    image: mongo:7
+    container_name: easyload-mongo
+    restart: always
+    environment:
+      MONGO_INITDB_DATABASE: easyload_logs
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongo:/data/db
+    networks:
+      - easyload-net
+
+  # 后端
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: easyload-backend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SERVER_PORT: 8080
+      SERVER_MODE: release
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: easyload123
+      MYSQL_DBNAME: easyload
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      MONGO_URI: mongodb://mongo:27017
+      MONGO_DBNAME: easyload_logs
+      JWT_SECRET: easyload_jwt_secret_2026_prod
+      STORAGE_TYPE: local
+      STORAGE_PATH: /app/downloads
+    depends_on:
+      - mysql
+      - redis
+      - mongo
+    volumes:
+      - ./downloads:/app/downloads
+    networks:
+      - easyload-net
+
+  # 前端
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: easyload-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - easyload-net
+
+networks:
+  easyload-net:
+    driver: bridge

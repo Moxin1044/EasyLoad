@@ -1,0 +1,27 @@
+# Docker data volumes
+mysql/
+redis/
+mongo/
+downloads/
+
+# Backend
+backend/easyload
+backend/tmp/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+*.local
